@@ -1,7 +1,9 @@
+# applicationset.yaml
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
   name: demo-cell-based-app
+  namespace: argocd
 spec:
   generators:
     - list:
@@ -12,12 +14,12 @@ spec:
     metadata:
       name: '{{cluster}}-spring-routing-app'
     spec:
-      project: default
+      project: demo-cell-based-app
       destination:
         server: https://kubernetes.default.svc
         namespace: routing
       source:
-        repoURL: 'https://github.com/seu-usuario/spring-routing-app.git'
+        repoURL: "https://github.com/adriell/demo-cell-based-app.git"
         targetRevision: main
         path: chart
         helm:

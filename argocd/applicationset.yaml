@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: demo-cell-based-app
+spec:
+  generators:
+    - list:
+        elements:
+          - cluster: in-cluster
+            namespace: routing
+  template:
+    metadata:
+      name: '{{cluster}}-spring-routing-app'
+    spec:
+      project: default
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: routing
+      source:
+        repoURL: 'https://github.com/seu-usuario/spring-routing-app.git'
+        targetRevision: main
+        path: chart
+        helm:
+          valueFiles:
+            - values.yaml
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
